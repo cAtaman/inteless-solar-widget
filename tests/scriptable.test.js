@@ -170,6 +170,12 @@ test('Siri execution returns a safe shortcut response without opening local setu
   assert.match(r.shortcut.spoken,/needs local setup in Scriptable/);
   assert.equal(r.shortcut.output.available,false);
 });
+test('Shortcuts Run Script action uses the Siri report instead of the app menu',async()=>{
+  const r=runtime({shortcutParameter:'battery'});r.config.runsFromShortcut=true;
+  await r.Phone.main();
+  assert.match(r.shortcut.spoken,/needs local setup in Scriptable/);
+  assert.equal(r.shortcut.output.available,false);
+});
 test('cache files contain only passed normalized envelope; backup restoration and account isolation',()=>{
   const r=runtime();const a=r.Phone.cache('account-A'),b=r.Phone.cache('account-B');
   a.write('plant:sn',{version:1,reading:{sourceAt:123}});

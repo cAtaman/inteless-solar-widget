@@ -487,7 +487,8 @@ const SolarPhone = (() => {
   async function main() {
     const parameter = String(args.widgetParameter || "").trim();
     let settings = store.get("settings");
-    if (config.runsWithSiri) { await siri(settings); return; }
+    // Shortcuts sets runsFromShortcut (not runsWithSiri) for its Run Script action; menus cannot be shown there.
+    if (config.runsWithSiri || config.runsFromShortcut) { await siri(settings); return; }
     if (config.runsInWidget) {
       deadline = Date.now() + 20000;
       if (parameter === "probe") { Script.setWidget(await backgroundProbe()); return; }

@@ -25,7 +25,7 @@ The parameter **`demo`** displays clearly labeled synthetic data. It is never su
 
 ## Siri and Shortcuts
 
-1. In Shortcuts, add Scriptable's **Run Script** action and choose **Inteless Solar**.
+1. In Shortcuts, add Scriptable's **Run Script** action and choose **Inteless Solar**. For a battery-only answer, set **Parameter** to `battery`. Leave **Open When Run** off; **Show When Run** is optional. Turn on **Allow Long-Running** only if the request times out.
 2. Name the Shortcut with a phrase such as **Solar status**, then invoke it with Siri.
 3. The script speaks a concise summary and returns a dictionary that later Shortcut actions can use. The dictionary includes the six primary readings, available PV-input voltages, cloud source/fetch timestamps, and whether the result is cached or stale.
 
