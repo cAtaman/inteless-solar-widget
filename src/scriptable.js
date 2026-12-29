@@ -487,8 +487,11 @@ const SolarPhone = (() => {
   async function main() {
     const parameter = String(args.widgetParameter || "").trim();
     let settings = store.get("settings");
-    // Shortcuts sets runsFromShortcut (not runsWithSiri) for its Run Script action; menus cannot be shown there.
-    if (config.runsWithSiri || config.runsFromShortcut) { await siri(settings); return; }
+    // Any run outside the Scriptable app and widget (Siri, Shortcuts' Run Script action) cannot show menus,
+    // so answer with the spoken/shortcut report. A Shortcut parameter also signals a Shortcuts run.
+    const fromShortcut = config.runsWithSiri || config.runsFromShortcut || args.shortcutParameter != null
+      || (config.runsInApp === false && !config.runsInWidget);
+    if (fromShortcut) { await siri(settings); return; }
     if (config.runsInWidget) {
       deadline = Date.now() + 20000;
       if (parameter === "probe") { Script.setWidget(await backgroundProbe()); return; }

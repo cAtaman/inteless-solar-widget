@@ -170,8 +170,12 @@ test('Siri execution returns a safe shortcut response without opening local setu
   assert.match(r.shortcut.spoken,/needs local setup in Scriptable/);
   assert.equal(r.shortcut.output.available,false);
 });
-test('Shortcuts Run Script action uses the Siri report instead of the app menu',async()=>{
-  const r=runtime({shortcutParameter:'battery'});r.config.runsFromShortcut=true;
+for (const [name,options,flags] of [
+  ['a Shortcut parameter',{shortcutParameter:'battery'},{}],
+  ['running outside the app',{},{runsInApp:false}],
+  ['runsFromShortcut',{},{runsFromShortcut:true}],
+]) test(`Shortcuts run detected by ${name} uses the Siri report instead of the app menu`,async()=>{
+  const r=runtime(options);Object.assign(r.config,flags);
   await r.Phone.main();
   assert.match(r.shortcut.spoken,/needs local setup in Scriptable/);
   assert.equal(r.shortcut.output.available,false);
