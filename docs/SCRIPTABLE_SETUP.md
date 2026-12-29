@@ -29,7 +29,9 @@ The parameter **`demo`** displays clearly labeled synthetic data. It is never su
 2. Name the Shortcut with a phrase such as **Solar status**, then invoke it with Siri.
 3. The script speaks a concise summary and returns a dictionary that later Shortcut actions can use. The dictionary includes the six primary readings, available PV-input voltages, cloud source/fetch timestamps, and whether the result is cached or stale.
 
-The optional Shortcut input can be a word such as `summary`, `battery`, `solar`, `load`, or `grid`. A dictionary input can use `metric` with one of those values and `device` with a previously selected `plantId:inverterSerial` value. A missing or unrecognized value uses the default selected inverter. Setup, sign-in, and plant selection must happen in the Scriptable app; Siri never opens credential prompts.
+The Shortcut input can be a word such as `summary`, `battery`, `solar`, `load`, or `grid`. A dictionary input can use `metric` with one of those values and `device` with a previously selected `plantId:inverterSerial` value. A missing or unrecognized value uses the default selected inverter. Setup, sign-in, and plant selection must happen in the Scriptable app; Siri never opens credential prompts.
+
+Close the script in Scriptable before asking Siri. If **Inteless Solar** is open in the editor or still showing its menu, Scriptable cannot start it again and Siri replies "something went wrong". Tap **Done** or dismiss the menu first; Scriptable itself may stay open.
 
 Siri reports cloud-source age separately from fetch age. If cloud access fails, it says that it is using cached data and includes the failure category. It never speaks credentials, tokens, or device serial numbers.
 
